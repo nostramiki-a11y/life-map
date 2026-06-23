@@ -44,8 +44,7 @@ export const saveState = (state) => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
-    // Quota or serialization issue — surface via console
-    console.warn("Failed to save state", e);
+    // Storage quota exceeded or serialization failure — silently fail; UI continues to work in-memory.
   }
 };
 

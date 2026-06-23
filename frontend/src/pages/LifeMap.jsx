@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { v4 as uuid } from "uuid";
 import { MilestoneNode } from "@/components/canvas/MilestoneNode";
@@ -85,15 +85,8 @@ const LifeMap = () => {
     center();
     window.addEventListener("resize", center);
     return () => window.removeEventListener("resize", center);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const screenToWorld = useCallback(
-    (sx, sy) => {
-      const { x, y, zoom } = state.viewport;
-      return { x: (sx - x) / zoom, y: (sy - y) / zoom };
-    },
-    [state.viewport]
-  );
 
   // ---------- Panning ----------
   const onCanvasPointerDown = (e) => {
@@ -310,7 +303,6 @@ const LifeMap = () => {
         toast.success("PNG saved", { duration: 1600 });
       });
     } catch (e) {
-      console.error(e);
       toast.error("Could not export PNG");
     }
   };
