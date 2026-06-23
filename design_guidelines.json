@@ -1,0 +1,126 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "brand_identity": {
+    "name": "Lifeline Canvas",
+    "tone": "Calm, therapeutic, introspective, breathing",
+    "design_principles": [
+      "Negative space as a breathing room",
+      "Organic separation (Left=Internal, Right=External)",
+      "Tactile journaling feel"
+    ]
+  },
+  "colors": {
+    "background": {
+      "primary": "#F9F4E9",
+      "surface": "#FFFDFB",
+      "canvas_left_tint": "#FDF8F5",
+      "canvas_right_tint": "#F4F7F4"
+    },
+    "text": {
+      "primary": "#4A4B4D",
+      "secondary": "#7D7E80",
+      "accent": "#A3B28F"
+    },
+    "accents": {
+      "primary": "#A3B28F",
+      "secondary": "#D9A778",
+      "tertiary": "#6D5B3F",
+      "border": "#E5E0D8"
+    },
+    "emotions": {
+      "joy": "#D9A778",
+      "peace": "#A3B28F",
+      "sadness": "#8FB7C5",
+      "anger": "#C58F8F",
+      "fear": "#A49BAE",
+      "growth": "#B5C19E"
+    }
+  },
+  "typography": {
+    "headings": {
+      "family": "Cormorant Garamond",
+      "weight": "font-[500]",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "Figtree",
+      "weight": "font-normal",
+      "tracking": "tracking-normal"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl",
+      "h2": "text-2xl sm:text-3xl",
+      "h3": "text-xl",
+      "body": "text-base",
+      "small": "text-sm"
+    }
+  },
+  "surfaces_and_shadows": {
+    "card": "bg-[#FFFDFB] border border-[#E5E0D8] rounded-2xl shadow-[0_4px_20px_rgba(109,91,63,0.05)]",
+    "canvas_node": "bg-[#FFFDFB] border border-[#E5E0D8] rounded-full px-6 py-3 shadow-[0_2px_10px_rgba(109,91,63,0.05)] hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(109,91,63,0.1)] transition-all duration-300",
+    "birth_node": "bg-[#D9A778] text-[#FFFDFB] rounded-full px-8 py-4 shadow-[0_0_30px_rgba(217,167,120,0.4)] border-4 border-[#F9F4E9] text-xl font-medium tracking-wide",
+    "glass_rule": "AVOID glassmorphism. Use solid flat surfaces with subtle borders to maintain clarity and warmth, as this is a mental health application."
+  },
+  "layout_and_spacing": {
+    "canvas": "Infinite pan/zoom layout. Central Birth node at (0,0). Left X-axis for Internal nodes (emotions, beliefs), Right X-axis for External nodes (events, career).",
+    "sidebar": "w-[400px] h-full fixed top-0 right-0 p-8 flex flex-col gap-6 overflow-y-auto z-50",
+    "form_elements": "gap-6 mb-8",
+    "padding_scale": "Use generous padding. p-8 or p-12 for containers, rather than typical p-4."
+  },
+  "components": {
+    "milestone_node": {
+      "description": "Interactive pill on canvas representing an event.",
+      "styles": "rounded-full, flex items-center gap-3, contains colored emotion dot, title (Figtree text-sm font-medium)",
+      "interactions": "Click to open editor sidebar, drag to move (snaps to L/R based on internal/external type)"
+    },
+    "editor_sidebar": {
+      "description": "Slide-out panel to edit milestone details.",
+      "styles": "bg-[#FFFDFB] shadow-[-10px_0_40px_rgba(109,91,63,0.1)] border-l border-[#E5E0D8]",
+      "fields": [
+        "Title (Input text-3xl Cormorant Garamond, no border)",
+        "Date Picker (subtle styling)",
+        "Emotion/Mood Tag (colored dot selection)",
+        "Description (Textarea leading-relaxed)",
+        "Photo Upload (dashed border box bg-[#F9F4E9])",
+        "Tags (pill list)"
+      ]
+    },
+    "connection_lines": {
+      "description": "Bezier curves linking nodes.",
+      "styles": "stroke-[#D0C8B6] stroke-[2px] fill-none"
+    }
+  },
+  "media": {
+    "textures": [
+      {
+        "url": "https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxzb2Z0JTIwbGluZW4lMjB0ZXh0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODIyNDUxODh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Beige linen texture for canvas overlay",
+        "usage": "Use as a fixed background layer with opacity-10 to opacity-20 and mix-blend-multiply to give the canvas a tactile, journal-like feel."
+      }
+    ],
+    "placeholders": [
+      {
+        "url": "https://images.unsplash.com/photo-1629196912832-c8d4a01f6c25?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxjYWxtJTIwYWJzdHJhY3QlMjB3YXRlcmNvbG9yJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODIyNDUxODh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Soft abstract watercolor painting",
+        "usage": "Default thumbnail for milestone photo upload when empty, to provide a calming visual instead of a grey placeholder box."
+      }
+    ]
+  },
+  "motion_and_interactions": {
+    "drag": "Nodes scale up (scale-105) and cast a larger shadow while dragging.",
+    "pan": "Cursor changes to grab/grabbing.",
+    "sidebar_enter": "Slide in from the right smoothly. Use Framer Motion or CSS transform transitions.",
+    "accessibility": "Ensure keyboard focus is visible using secondary color #D9A778. Use aria-labels for nodes."
+  },
+  "instructions_to_main_agent": [
+    "You have .js/.jsx files. Do NOT use .tsx files.",
+    "Install `reactflow` (or a similar node/canvas library) to handle the infinite panning, zooming, node dragging, and bezier connections.",
+    "Implement the canvas logic so that if a node is marked as 'Internal', it snaps/forces its position to the left side of the Birth Node, and 'External' to the right side.",
+    "Use a subtle vertical divider or gradient split down the middle (X=0) to visually separate Internal (Left) from External (Right).",
+    "For the milestone editor, do not use the generic Vercel-like Shadcn styling. Override Shadcn inputs to have bg-[#FFFDFB], border-[#E5E0D8], rounded-xl, and text-[#4A4B4D]. Use Cormorant Garamond for the title input.",
+    "Implement local storage (`localStorage`) to save the graph state. Ensure NO backend calls are made since this is a local-only browser app.",
+    "Use html2canvas or a similar library to implement the 'Export as PNG' functionality.",
+    "Every interactive element, input, and node MUST have a data-testid attribute for testing (e.g., data-testid='milestone-node-birth', data-testid='editor-title-input')."
+  ]
+}
